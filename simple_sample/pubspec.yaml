@@ -1,7 +1,7 @@
 name: quickblox_sdk_example
 description: Demonstrates how to use the quickblox_sdk plugin.
 publish_to: 'none'
-version: 1.0.1+1
+version: 1.0.2+1
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
