@@ -33,7 +33,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
           BlueButton('get', () => getSettings()),
           BlueButton('enable carbon', () => _enableCarbons()),
           BlueButton('disable carbons', () => _disableCarbons()),
-          BlueButton('init stream management', () => _initStreamManagement()),
           BlueButton('enable auto reconnect', () => _enableAutoReconnect()),
           BlueButton('enable logging', () => _enableLogging()),
           BlueButton('disable logging', () => _disableLogging())
@@ -72,17 +71,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     try {
       await QB.settings.disableCarbons();
       SnackBarUtils.showResult(_scaffoldKey, "Carbon was disabled");
-    } on PlatformException catch (e) {
-      DialogUtils.showError(context, e);
-    }
-  }
-
-  Future<void> _initStreamManagement() async {
-    bool autoReconnect = true;
-    int MESSAGE_TIMEOUT = 3;
-    try {
-      await QB.settings.initStreamManagement(MESSAGE_TIMEOUT, autoReconnect: autoReconnect);
-      SnackBarUtils.showResult(_scaffoldKey, "Stream management was initiated with timeout $MESSAGE_TIMEOUT");
     } on PlatformException catch (e) {
       DialogUtils.showError(context, e);
     }

@@ -90,10 +90,10 @@ class _ContentScreenState extends State<ContentScreen> {
   }
 
   Future<void> pickFile() async {
-    FilePickerResult? result = await FilePicker.platform.pickFiles();
+    List<PlatformFile> files = await FilePicker.pickFiles();
 
-    if (result != null) {
-      File file = File(result.files.single.path!);
+    if (files.isNotEmpty) {
+      File file = File(files.single.path!);
       _fileUrl = file.path;
     } else {
       // User canceled the picker

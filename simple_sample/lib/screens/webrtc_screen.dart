@@ -367,7 +367,7 @@ class _WebRTCScreenState extends State<WebRTCScreen> {
 
   Future<void> _mirrorCamera() async {
     try {
-      await QB.webrtc.mirrorCamera(LOGGED_USER_ID, true);
+      await _localVideoViewController?.setMirror(true);
       SnackBarUtils.showResult(_scaffoldKey, "Camera was switched");
     } on PlatformException catch (e) {
       DialogUtils.showError(context, e);
